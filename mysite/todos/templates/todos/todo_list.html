@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo List</title>
+</head>
+<body>
+    <h1>My Todo List</h1>
+    <a href="{% url 'todo_create' %}">Add New Todo</a>
+    <ul>
+        {% for todo in todos %}
+        <li>
+            <strong>{{ todo.title }}</strong>
+            {% if todo.completed %}
+                <span style="color: green;">(Completed)</span>
+            {% else %}
+                <span style="color: red;">(Pending)</span>
+            {% endif %}
+            <p>{{ todo.description }}</p>
+            <small>Created: {{ todo.created_at }}</small>
+            <br>
+            <a href="{% url 'todo_update' todo.pk %}">Edit</a> |
+            <a href="{% url 'todo_delete' todo.pk %}">Delete</a> |
+            <a href="{% url 'todo_toggle' todo.pk %}">
+                {% if todo.completed %}Mark Incomplete{% else %}Mark Complete{% endif %}
+            </a>
+        </li>
+        {% empty %}
+        <li>No todos yet.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
